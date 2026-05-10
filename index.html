@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>曲线编辑器 - Curve Editor</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>曲线编辑器</h1>
+        </header>
+
+        <div class="main-content">
+            <!-- 工具栏 -->
+            <div class="toolbar">
+                <div class="tool-group">
+                    <label>曲线类型:</label>
+                    <select id="curveType">
+                        <option value="bezier">贝塞尔曲线 (Bezier)</option>
+                        <option value="bspline">B-样条曲线 (B-Spline)</option>
+                        <option value="catmull">Catmull-Rom样条</option>
+                    </select>
+                </div>
+
+                <div class="tool-group">
+                    <label>阶数:</label>
+                    <input type="number" id="degree" value="3" min="1" max="10">
+                </div>
+
+                <div class="tool-group">
+                    <button id="btnClear">清空画布</button>
+                    <button id="btnUndo">撤销</button>
+                    <button id="btnShowControl">显示控制多边形</button>
+                    <button id="btnShowPoints">显示控制点</button>
+                </div>
+
+                <div class="tool-group">
+                    <button id="btnExport">导出JSON</button>
+                    <button id="btnImport">导入JSON</button>
+                    <input type="file" id="fileInput" accept=".json" style="display: none;">
+                </div>
+            </div>
+
+            <!-- 画布区域 -->
+            <div class="canvas-container">
+                <canvas id="canvas"></canvas>
+                <div class="canvas-info">
+                    <span id="pointCount">控制点: 0</span>
+                    <span id="curveInfo">曲线长度: 0</span>
+                </div>
+            </div>
+
+            <!-- 操作说明 -->
+            <div class="instructions">
+                <h3>操作说明:</h3>
+                <ul>
+                    <li><strong>左键点击</strong> - 添加控制点</li>
+                    <li><strong>拖拽控制点</strong> - 移动控制点</li>
+                    <li><strong>右键点击控制点</strong> - 删除控制点</li>
+                    <li><strong>双击</strong> - 在曲线位置插入新控制点</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <script src="math.js"></script>
+    <script src="curve.js"></script>
+    <script src="editor.js"></script>
+</body>
+</html>
